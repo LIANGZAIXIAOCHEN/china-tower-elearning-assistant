@@ -1,0 +1,65 @@
+{
+  "target_url": "https://elearning.chinatowercom.cn/new/student/#/home",
+  "course_center_url": "https://elearning.chinatowercom.cn/new/student/#/online",
+  "allowed_hosts": ["elearning.chinatowercom.cn"],
+  "browser_channel": "msedge",
+  "playback_speed": 1.0,
+  "poll_seconds": 5,
+  "page_timeout_seconds": 30,
+  "media_grace_seconds": 45,
+  "stall_seconds": 180,
+  "max_course_seconds": 14400,
+  "completion_confirm_seconds": 60,
+  "prevent_system_sleep": true,
+  "wake_gap_seconds": 120,
+  "webhook_url": "",
+  "course_scope": {
+    "include_keywords": [],
+    "exclude_keywords": ["考试", "测验"],
+    "course_urls": [],
+    "allow_all_pending": true,
+    "max_courses": 100,
+    "process_unknown_status": false
+  },
+  "selectors": {
+    "online_menu": [
+      ".menus .menu-link:has-text('在线课程')",
+      "nav .menu-link:has-text('在线课程')",
+      "a:has-text('在线课程')",
+      "button:has-text('在线课程')"
+    ],
+    "course_center_link": [
+      "a:has-text('课程中心')",
+      "button:has-text('课程中心')"
+    ],
+    "pending_filter": [],
+    "course_pagination_next": [
+      ".pagination .btn-next",
+      ".el-pagination .btn-next",
+      "button[aria-label='下一页']"
+    ],
+    "course_page_number": [".pagination .el-pager li.number", ".el-pager li.number"],
+    "course_card": [".course-list-grid .videoItem"],
+    "course_title": [".video-title .name"],
+    "course_status": [".video-cover .status"],
+    "course_link": [],
+    "play_button": [
+      ".file-preview-container img.cursor-pointer",
+      ".file-preview-container .z-10",
+      ".custom-video-controls .play-btn",
+      "button.play-btn",
+      ".vjs-big-play-button",
+      "button[aria-label='Play']",
+      ".play"
+    ],
+    "next_chapter": [".course-next-play-next", "button:has-text('下一节')", "a:has-text('下一节')"],
+    "chapter_item": [".catalogue-box .video-info"],
+    "chapter_title": [".video-title"],
+    "speed_button": [".media-control-item:has-text('倍速') .media-control-btn"],
+    "speed_option": [".media-control-menu.speed-menu .media-menu-option"],
+    "video": ["video"],
+    "logged_in": [".username", ".user-name", ".user-info", ".avatar"],
+    "login_form": ["input[type='password']"],
+    "dialog": ["[role='dialog']", ".el-dialog", ".ant-modal", ".modal"]
+  }
+}

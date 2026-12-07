@@ -1,0 +1,101 @@
+<!doctype html>
+<!-- Copyright (c) 2026 CourseAssistant contributors. All rights reserved.
+     Independent local utility. Not affiliated with any third-party learning platform. -->
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="control-token" content="__CONTROL_TOKEN__">
+  <title>课程学习助手</title>
+  <link rel="icon" href="/favicon.ico">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <p class="eyebrow">LOCAL COURSE ASSISTANT</p>
+        <h1>课程学习助手</h1>
+        <p class="subtitle">真实页面操作 · 人工登录 · 不自动考试 · 不伪造学习进度</p>
+      </div>
+      <span id="status" class="badge">读取中</span>
+    </header>
+
+    <section class="panel controls">
+      <div class="button-row">
+        <button id="start" class="primary">开始</button>
+        <button id="pause">暂停</button>
+        <button id="resume">恢复</button>
+        <button id="confirm-login">已登录</button>
+        <button id="stop" class="danger">停止</button>
+      </div>
+      <p id="message" class="message">正在读取运行状态…</p>
+    </section>
+
+    <section class="metrics">
+      <article><span>当前课程</span><strong id="current-course">—</strong></article>
+      <article><span>当前视频</span><strong id="video-progress">—</strong></article>
+      <article><span>本轮已完成</span><strong id="completed-count">0</strong></article>
+      <article><span>恢复次数</span><strong id="resume-count">0</strong></article>
+      <article><span>最后更新</span><strong id="updated-at">—</strong></article>
+    </section>
+
+    <section class="panel playback-panel">
+      <div class="section-title">
+        <div><p class="eyebrow">PLAYBACK</p><h2>播放倍速</h2></div>
+        <span id="speed-current" class="muted">当前 1x</span>
+      </div>
+      <div id="speed-options" class="speed-options" aria-label="选择播放倍速">
+        <button class="speed-option active" data-speed="1">1x</button>
+        <button class="speed-option" data-speed="1.25">1.25x</button>
+        <button class="speed-option" data-speed="1.5">1.5x</button>
+        <button class="speed-option" data-speed="1.75">1.75x</button>
+        <button class="speed-option" data-speed="2">2x</button>
+      </div>
+      <p class="hint">选择后立即应用到当前视频，并沿用到后续全部课程；默认 1x。平台播放器里的倍速菜单也会同步选中。</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title">
+        <div><p class="eyebrow">SCOPE</p><h2>本轮范围</h2></div>
+        <span id="webhook" class="muted"></span>
+      </div>
+      <p id="scope" class="scope"></p>
+      <p class="hint">修改课程范围或选择器后，请重启服务。范围为空时不会启动。</p>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><div><p class="eyebrow">COURSES</p><h2>课程记录</h2></div></div>
+      <div class="records-toolbar">
+        <div class="search-row">
+          <input id="course-search" type="search" placeholder="搜索课程名称、页面状态或说明" autocomplete="off">
+          <button id="course-search-btn" class="primary">搜索</button>
+          <button id="course-search-clear">清除</button>
+        </div>
+        <div id="course-filters" class="filter-row" aria-label="筛选课程记录">
+          <button class="filter-chip active" data-filter="all">全部 <span id="count-all">0</span></button>
+          <button class="filter-chip" data-filter="pending">待学习 <span id="count-pending">0</span></button>
+          <button class="filter-chip" data-filter="learning">学习中 <span id="count-learning">0</span></button>
+          <button class="filter-chip exam" data-filter="exam_pending">待考试 <span id="count-exam_pending">0</span></button>
+          <button class="filter-chip" data-filter="completed">已完成 <span id="count-completed">0</span></button>
+          <button class="filter-chip" data-filter="skipped">已跳过 <span id="count-skipped">0</span></button>
+          <button class="filter-chip" data-filter="abnormal">异常 <span id="count-abnormal">0</span></button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>课程</th><th>页面状态</th><th>本地状态</th><th>进度</th><th>说明</th></tr></thead>
+          <tbody id="courses"><tr><td colspan="5">暂无记录</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="section-title"><div><p class="eyebrow">EVENTS</p><h2>最近事件</h2></div></div>
+      <ol id="history" class="history"><li>暂无事件</li></ol>
+    </section>
+    <footer>状态、日志和浏览器会话仅保存在本机 data/ 目录。考试与非视频课程会自动跳过；遇验证码、人脸或登录失效会暂停。<br>© 2026 CourseAssistant contributors. 独立本地工具，与第三方学习平台无隶属关系；请在本人授权账号和平台规则范围内使用。</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

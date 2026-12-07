@@ -1,0 +1,24 @@
+CourseAssistant / 课程学习助手
+Copyright (c) 2026 CourseAssistant contributors. All rights reserved.
+
+This project is an independent local utility for personal study workflow. It is
+not affiliated with, endorsed by, sponsored by, or approved by China Tower
+Corporation, 铁塔e学, or any other third-party learning platform.
+
+Third-party platform names, trademarks, course content, interface assets, and
+service marks belong to their respective owners. This repository does not
+include third-party HTML, JavaScript, CSS, course videos, course documents,
+platform logos, account credentials, cookies, or captured platform pages.
+
+Users are responsible for:
+- using only their own authorized accounts and course access;
+- complying with the platform's terms of service and applicable laws;
+- not using the software to bypass CAPTCHA, facial verification, examinations,
+  payment, DRM, or any access control;
+- confirming that local playback assistance is permitted in their environment.
+
+The software is provided "as is" without warranty. The maintainers are not
+responsible for account restrictions, lost learning records, data loss, service
+changes, or other damages resulting from use.
+
+See LICENSE, THIRD_PARTY_NOTICES.md, and COMPLIANCE.md for details.

@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "course-assistant"
+version = "1.0.0"
+description = "Local Windows course playback assistant with an explicit human-login boundary."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { file = "LICENSE" }
+authors = [{ name = "CourseAssistant contributors" }]
+dependencies = ["playwright==1.60.0"]
+
+[project.scripts]
+course-assistant = "course_assistant.__main__:main"
+
+[tool.setuptools]
+packages = ["course_assistant"]
+include-package-data = true
+
+[tool.setuptools.package-data]
+course_assistant = ["web/*"]

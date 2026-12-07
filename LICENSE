@@ -1,0 +1,46 @@
+CourseAssistant Personal Use License 1.0
+Copyright (c) 2026 CourseAssistant contributors. All rights reserved.
+
+This license governs the CourseAssistant software, documentation, installer,
+icons, and related files (the "Software").
+
+1. Grant of permission
+   You may download, install, and run the Software for personal, non-commercial
+   study purposes, using only accounts and course access that you are authorized
+   to use.
+
+2. Distribution
+   You may share the unmodified official installer or portable package with
+   other individuals for their personal, non-commercial use, provided this
+   license, NOTICE, and THIRD_PARTY_NOTICES remain included and unchanged.
+   You may not sell, rent, sublicense, or bundle the Software into a commercial
+   product or paid service.
+
+3. Restrictions
+   You may not:
+   a. use the Software to bypass access controls, CAPTCHA, facial verification,
+      examinations, payment, DRM, or any platform rule;
+   b. use the Software for unauthorized access to another person's account or
+      course data;
+   c. remove or obscure copyright, license, or disclaimer notices;
+   d. state or imply that the Software is affiliated with, endorsed by, or
+      sponsored by any third-party learning platform;
+   e. use the Software in violation of applicable laws or platform terms.
+
+4. No warranty
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS
+   FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. THE AUTHORS ARE NOT LIABLE FOR
+   ACCOUNT RESTRICTIONS, LOST PROGRESS, DATA LOSS, SERVICE CHANGES, OR ANY OTHER
+   DAMAGES ARISING FROM USE OF THE SOFTWARE.
+
+5. Termination
+   This license terminates automatically if you breach its terms. On termination
+   you must stop using and delete the Software.
+
+6. Third-party components
+   Third-party components remain under their own licenses. See
+   THIRD_PARTY_NOTICES.md. No third-party platform code, course content, logo, or
+   account credential is included in this project.
+
+For permissions beyond this license, contact the project maintainer.

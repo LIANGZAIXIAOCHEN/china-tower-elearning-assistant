@@ -1,0 +1,59 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Runtime data and secrets
+config.json
+data/
+browser-profile/
+logs/
+*.log
+*.zip
+
+# Build output
+build/
+dist/
+artifacts/
+*.spec
+
+# Internal diagnostics / development captures
+/*.txt
+!/requirements.txt
+reference-src/
+platform-*.js
+platform-*.css
+platform-*.html
+platform-*.txt
+detail-*.html
+chapters.html
+speed-menu.html
+tests/diagnose*.py
+tests/ui_*.py
+tests/screenshot_ui.py
+tests/screenshot_installer.py
+tests/speed_*.py
+tests/mock*
+package.py
+*.tmp
+*-output.txt
+*-output-utf8.txt
+test-*.txt
+ui-*.json
+real-*.json
+build-env*.txt
+diagnose-*.txt
+env-check.txt
+
+# Local editor / agent data
+.workbuddy/
+.vscode/
+.idea/
+.DS_Store
+
+# Release artifacts
+CourseAssistant-Setup-*.exe
+CourseAssistant-Portable-*.zip
+SHA256SUMS.txt
