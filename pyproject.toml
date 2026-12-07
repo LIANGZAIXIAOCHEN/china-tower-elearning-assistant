@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "course-assistant"
-version = "1.0.0"
-description = "Local Windows course playback assistant with an explicit human-login boundary."
+name = "china-tower-elearning-assistant"
+version = "1.1.0"
+description = "中国铁塔-铁塔e学学习器 / China Tower e-Learning Study Assistant. Unofficial local study assistant."
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
@@ -13,6 +13,7 @@ authors = [{ name = "CourseAssistant contributors" }]
 dependencies = ["playwright==1.60.0"]
 
 [project.scripts]
+china-tower-elearning-assistant = "course_assistant.__main__:main"
 course-assistant = "course_assistant.__main__:main"
 
 [tool.setuptools]

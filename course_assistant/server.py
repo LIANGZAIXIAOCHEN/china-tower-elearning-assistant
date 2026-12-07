@@ -103,7 +103,7 @@ def serve(config_path: str, host: str = "127.0.0.1", port: int = 8765, open_page
     manager = RunnerManager(config_path)
     server = ControlServer((host, port), manager)
     url = f"http://{host}:{port}/"
-    print(f"课程学习助手控制台: {url}")
+    print(f"中国铁塔-铁塔e学学习器控制台: {url}")
     print("课程在独立浏览器窗口运行；请勿手动关闭该窗口，停止请使用控制台。")
     if open_page:
         webbrowser.open(url)

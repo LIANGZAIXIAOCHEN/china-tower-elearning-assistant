@@ -1,9 +1,11 @@
-CourseAssistant / 课程学习助手
+China Tower e-Learning Study Assistant / 中国铁塔-铁塔e学学习器
+Unofficial local study assistant
 Copyright (c) 2026 CourseAssistant contributors. All rights reserved.
 
 This project is an independent local utility for personal study workflow. It is
 not affiliated with, endorsed by, sponsored by, or approved by China Tower
-Corporation, 铁塔e学, or any other third-party learning platform.
+Corporation, 铁塔e学, or any other third-party learning platform. The project
+name is used only to describe the platform for which the utility is intended.
 
 Third-party platform names, trademarks, course content, interface assets, and
 service marks belong to their respective owners. This repository does not

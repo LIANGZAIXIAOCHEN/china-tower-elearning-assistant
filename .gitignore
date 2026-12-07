@@ -35,8 +35,13 @@ tests/ui_*.py
 tests/screenshot_ui.py
 tests/screenshot_installer.py
 tests/speed_*.py
+tests/audit_*.py
+tests/check_github_credential.py
+tests/publish_github*.py
+tests/verify_github_publish.py
 tests/mock*
 package.py
+github-*.json
 *.tmp
 *-output.txt
 *-output-utf8.txt

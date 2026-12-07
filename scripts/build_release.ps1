@@ -60,7 +60,7 @@ Copy-Item -LiteralPath (Join-Path $root 'THIRD_PARTY_NOTICES.md') -Destination $
 Copy-Item -LiteralPath (Join-Path $root 'COMPLIANCE.md') -Destination $appDir -Force
 Copy-Item -LiteralPath (Join-Path $root 'docs') -Destination $appDir -Recurse -Force
 
-$portable = Join-Path $artifacts "CourseAssistant-Portable-$version-win-x64.zip"
+$portable = Join-Path $artifacts "ChinaTowerELearningAssistant-Portable-$version-win-x64.zip"
 if (Test-Path $portable) { Remove-Item -LiteralPath $portable -Force }
 Compress-Archive -Path (Join-Path $appDir '*') -DestinationPath $portable -CompressionLevel Optimal
 
@@ -73,7 +73,7 @@ $setupArgs = @(
     '--clean',
     '--onefile',
     '--windowed',
-    '--name', 'CourseAssistant-Setup',
+    '--name', 'ChinaTowerELearningAssistant-Setup',
     '--icon', (Join-Path $root 'assets\icon\app.ico'),
     '--add-data', ($payload + ';.'),
     '--add-data', ((Join-Path $root 'assets\icon\app.ico') + ';.'),
@@ -85,8 +85,8 @@ $setupArgs = @(
 & pyinstaller @setupArgs
 if ($LASTEXITCODE -ne 0) { throw 'installer build failed' }
 
-$setup = Join-Path $artifacts 'CourseAssistant-Setup.exe'
-$versionedSetup = Join-Path $artifacts "CourseAssistant-Setup-$version-win-x64.exe"
+$setup = Join-Path $artifacts 'ChinaTowerELearningAssistant-Setup.exe'
+$versionedSetup = Join-Path $artifacts "ChinaTowerELearningAssistant-Setup-$version-win-x64.exe"
 Move-Item -LiteralPath $setup -Destination $versionedSetup -Force
 
 Get-ChildItem -LiteralPath $artifacts -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | ForEach-Object {

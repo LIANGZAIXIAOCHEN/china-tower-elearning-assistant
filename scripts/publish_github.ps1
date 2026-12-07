@@ -1,5 +1,5 @@
 param(
-    [string]$Repo = "CourseAssistant",
+    [string]$Repo = "china-tower-elearning-assistant",
     [ValidateSet("private", "public")]
     [string]$Visibility = "private"
 )
@@ -17,7 +17,7 @@ if ($LASTEXITCODE -ne 0) { throw "GitHub CLI 未登录，请先运行 gh auth lo
 if (-not (Test-Path ".git")) {
     git init
     git add .
-    git commit -m "chore: initial CourseAssistant 1.0.0"
+    git commit -m "chore: initial China Tower e-Learning Study Assistant 1.1.0"
     git branch -M main
 }
 

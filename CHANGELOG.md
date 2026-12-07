@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.0 - 2026-12-07
+
+### 品牌与发布
+
+- 项目更名为“中国铁塔-铁塔e学学习器 / China Tower e-Learning Study Assistant”
+- 明确标注为第三方平台的非官方本地工具
+- 安装器、桌面快捷方式、开始菜单、控制台标题和文档同步更名
+- 发布包文件名改为 `ChinaTowerELearningAssistant-*`
+- 内部数据目录和主程序名继续使用 `CourseAssistant`，保持升级兼容
+- GitHub 仓库改为公开项目
+
 ## 1.0.0 - 2026-12-07
 
 ### 新增

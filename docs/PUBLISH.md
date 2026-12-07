@@ -9,13 +9,13 @@
 任选一种方式：
 
 ```powershell
-gh repo create CourseAssistant --private --source . --remote origin --push
+gh repo create china-tower-elearning-assistant --private --source . --remote origin --push
 ```
 
 或手动在 GitHub 创建空仓库，然后：
 
 ```powershell
-git remote add origin https://github.com/<your-account>/CourseAssistant.git
+git remote add origin https://github.com/<your-account>/china-tower-elearning-assistant.git
 git push -u origin main
 ```
 
@@ -24,7 +24,7 @@ git push -u origin main
 ```powershell
 git init
 git add .
-git commit -m "chore: initial CourseAssistant 1.0.0"
+git commit -m "chore: initial China Tower e-Learning Study Assistant 1.1.0"
 git branch -M main
 git push -u origin main
 ```
@@ -32,8 +32,8 @@ git push -u origin main
 ## 4. 发版
 
 ```powershell
-git tag v1.0.0
-git push origin v1.0.0
+git tag v1.1.0
+git push origin v1.1.0
 ```
 
 推送标签后，`.github/workflows/release.yml` 会自动：

@@ -1,9 +1,12 @@
-# 课程学习助手 / CourseAssistant
+# 中国铁塔-铁塔e学学习器 / China Tower e-Learning Study Assistant
+
+> 非官方本地工具 / Unofficial local study assistant
 
 一个运行在本机的 Windows 课程学习辅助工具。它使用真实浏览器页面完成课程播放、下一节切换、倍速选择和进度核对，不上传账号，不修改平台接口。
 
 > **重要声明**
 > 本项目是独立工具，与**中国铁塔、铁塔e学或任何第三方学习平台无隶属、合作或背书关系**。
+> 项目名称仅用于说明适配的学习平台，不代表官方产品或官方授权。
 > 请只使用**本人已授权账号**，并遵守所在单位和平台的使用规则。
 > 本项目不提供验证码识别、人脸绕过、自动考试、答题、刷学时或平台接口改写能力。
 > 遇到考试会自动跳过；遇到验证码、人脸或登录失效会暂停。
@@ -33,7 +36,7 @@
 从 GitHub Releases 下载：
 
 ```text
-CourseAssistant-Setup-x.y.z-win-x64.exe
+ChinaTowerELearningAssistant-Setup-x.y.z-win-x64.exe
 ```
 
 双击安装：
@@ -46,9 +49,11 @@ CourseAssistant-Setup-x.y.z-win-x64.exe
 
 便携版解压后直接运行 `CourseAssistant.exe`。
 
+> 安装目录、数据目录和主程序文件名沿用内部技术名 `CourseAssistant`，用于保持升级兼容；桌面快捷方式和界面显示名称为“中国铁塔-铁塔e学学习器”。
+
 ## 首次使用
 
-1. 启动“课程学习助手”
+1. 启动“中国铁塔-铁塔e学学习器”
 2. 在独立 Edge 窗口人工完成平台登录
 3. 回到控制台点“已登录”
 4. 选择播放倍速（默认 `1x`）
@@ -92,8 +97,8 @@ powershell -ExecutionPolicy Bypass -File scripts/build_release.ps1
 产物：
 
 ```text
-artifacts/CourseAssistant-Setup-1.0.0-win-x64.exe
-artifacts/CourseAssistant-Portable-1.0.0-win-x64.zip
+artifacts/ChinaTowerELearningAssistant-Setup-1.1.0-win-x64.exe
+artifacts/ChinaTowerELearningAssistant-Portable-1.1.0-win-x64.zip
 artifacts/SHA256SUMS.txt
 ```
 
@@ -128,4 +133,4 @@ artifacts/SHA256SUMS.txt
 
 Copyright (c) 2026 CourseAssistant contributors. All rights reserved.
 
-本项目采用 `CourseAssistant Personal Use License 1.0`，仅允许个人、非商业、授权账号范围内的使用。未经书面许可，不得用于商业销售、绕过访问控制或去除版权声明。
+本项目采用 `China Tower e-Learning Study Assistant Personal Use License 1.0`，仅允许个人、非商业、授权账号范围内的使用。未经书面许可，不得用于商业销售、绕过访问控制或去除版权声明。

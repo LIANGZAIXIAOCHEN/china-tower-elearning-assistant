@@ -10,7 +10,7 @@ import sys
 from pathlib import Path
 
 APP_NAME = "CourseAssistant"
-APP_DISPLAY_NAME = "课程学习助手"
+APP_DISPLAY_NAME = "中国铁塔-铁塔e学学习器"
 
 
 def app_home() -> Path:

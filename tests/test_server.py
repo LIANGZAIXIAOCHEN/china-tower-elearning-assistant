@@ -38,7 +38,7 @@ class ServerTests(unittest.TestCase):
                     payload = json.loads(response.read())
                     self.assertIn("run", payload)
                 with urllib.request.urlopen(f"{base}/", timeout=3) as response:
-                    self.assertIn(b"course assistant", response.read().lower())
+                    self.assertIn(b"china tower e-learning", response.read().lower())
                 request = urllib.request.Request(
                     f"{base}/api/pause", data=b"", method="POST"
                 )

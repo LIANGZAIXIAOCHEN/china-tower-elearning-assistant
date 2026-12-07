@@ -18,8 +18,9 @@ from tkinter import BooleanVar, StringVar, Tk, filedialog, messagebox, ttk
 import tkinter as tk
 
 APP_NAME = "CourseAssistant"
-DISPLAY_NAME = "课程学习助手"
-VERSION = "1.0.0"
+DISPLAY_NAME = "中国铁塔-铁塔e学学习器"
+DISPLAY_NAME_EN = "China Tower e-Learning Study Assistant"
+VERSION = "1.1.0"
 UNINSTALL_KEY = r"Software\Microsoft\Windows\CurrentVersion\Uninstall\CourseAssistant"
 LOG_PATH = Path(tempfile.gettempdir()) / "CourseAssistantSetup.log"
 
@@ -27,14 +28,16 @@ UNINSTALL_PS1 = r"""param([switch]$Quiet)
 $ErrorActionPreference = 'SilentlyContinue'
 $appDir = $PSScriptRoot
 Get-Process CourseAssistant -ErrorAction SilentlyContinue | Stop-Process -Force
-Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Desktop')) '课程学习助手.lnk') -Force
-Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Programs')) '课程学习助手.lnk') -Force
+foreach ($name in @('中国铁塔-铁塔e学学习器.lnk', '课程学习助手.lnk')) {
+    Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Desktop')) $name) -Force
+    Remove-Item -LiteralPath (Join-Path ([Environment]::GetFolderPath('Programs')) $name) -Force
+}
 Remove-Item -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\CourseAssistant' -Recurse -Force
 if (-not $Quiet) {
     Add-Type -AssemblyName System.Windows.Forms
     $answer = [System.Windows.Forms.MessageBox]::Show(
         '是否同时删除本机的课程记录、配置和登录会话？' + "`r`n`r`n" + '选择“否”将保留用户数据，仅删除程序。',
-        '课程学习助手 - 卸载',
+        '中国铁塔-铁塔e学学习器 - 卸载',
         [System.Windows.Forms.MessageBoxButtons]::YesNo,
         [System.Windows.Forms.MessageBoxIcon]::Question
     )
@@ -96,12 +99,12 @@ $exe = '{str(exe).replace("'", "''")}'
 $dir = '{str(target).replace("'", "''")}'
 foreach ($folder in @([Environment]::GetFolderPath('Desktop'), [Environment]::GetFolderPath('Programs'))) {{
     if (-not $folder) {{ continue }}
-    $path = Join-Path $folder '课程学习助手.lnk'
+    $path = Join-Path $folder '中国铁塔-铁塔e学学习器.lnk'
     $shortcut = $ws.CreateShortcut($path)
     $shortcut.TargetPath = $exe
     $shortcut.WorkingDirectory = $dir
     $shortcut.IconLocation = "$exe,0"
-    $shortcut.Description = '课程学习助手'
+    $shortcut.Description = '中国铁塔-铁塔e学学习器'
     $shortcut.Save()
 }}
 """
@@ -121,7 +124,7 @@ def write_registry(target: Path) -> None:
         values = {
             "DisplayName": DISPLAY_NAME,
             "DisplayVersion": VERSION,
-            "Publisher": "CourseAssistant contributors",
+            "Publisher": "CourseAssistant contributors (Unofficial)",
             "DisplayIcon": str(exe),
             "InstallLocation": str(target),
             "UninstallString": f'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "{uninstall}"',
@@ -144,7 +147,7 @@ def install(target: Path, payload: Path, shortcut: bool, launch: bool) -> None:
     if target.exists() and any(target.iterdir()) and not (target / "CourseAssistant.exe").exists():
         raise ValueError("目标文件夹不是空的，请选择空文件夹或已有的 CourseAssistant 安装目录")
     if running():
-        raise RuntimeError("课程学习助手正在运行，请先退出后再安装")
+        raise RuntimeError("中国铁塔-铁塔e学学习器正在运行，请先退出后再安装")
 
     log(f"installing to {target}")
     target.mkdir(parents=True, exist_ok=True)
@@ -165,9 +168,9 @@ def install(target: Path, payload: Path, shortcut: bool, launch: bool) -> None:
 
 def gui(payload: Path) -> int:
     root = Tk()
-    root.title(f"{DISPLAY_NAME} 安装程序")
-    root.geometry("720x560")
-    root.minsize(680, 520)
+    root.title(f"{DISPLAY_NAME} 安装程序 | Setup")
+    root.geometry("720x600")
+    root.minsize(680, 560)
     icon = resource_path("app.ico")
     if icon.exists():
         try:
@@ -178,6 +181,7 @@ def gui(payload: Path) -> int:
     frame = ttk.Frame(root, padding=24)
     frame.pack(fill="both", expand=True)
     ttk.Label(frame, text=DISPLAY_NAME, font=("Microsoft YaHei UI", 20, "bold")).pack(anchor="w")
+    ttk.Label(frame, text=DISPLAY_NAME_EN, font=("Segoe UI", 11), foreground="#607086").pack(anchor="w", pady=(2, 0))
     ttk.Label(frame, text=f"版本 {VERSION} · 本地运行 · 人工登录 · 不自动考试", foreground="#607086").pack(anchor="w", pady=(4, 18))
 
     ttk.Label(frame, text="安装位置").pack(anchor="w")
@@ -199,7 +203,7 @@ def gui(payload: Path) -> int:
     shortcut_var = BooleanVar(value=True)
     launch_var = BooleanVar(value=True)
     ttk.Checkbutton(frame, text="创建桌面和开始菜单快捷方式", variable=shortcut_var).pack(anchor="w", pady=3)
-    ttk.Checkbutton(frame, text="安装完成后启动课程学习助手", variable=launch_var).pack(anchor="w", pady=3)
+    ttk.Checkbutton(frame, text="安装完成后启动中国铁塔-铁塔e学学习器", variable=launch_var).pack(anchor="w", pady=3)
 
     ttk.Separator(frame).pack(fill="x", pady=16)
     notice = (
@@ -226,7 +230,7 @@ def gui(payload: Path) -> int:
         if ok:
             status_var.set("安装完成")
             if not launch_var.get():
-                messagebox.showinfo("安装完成", "课程学习助手安装完成。桌面快捷方式已创建。")
+                messagebox.showinfo("安装完成", "中国铁塔-铁塔e学学习器安装完成。桌面快捷方式已创建。")
             root.destroy()
         else:
             messagebox.showerror("安装失败", f"安装失败，详情见：\n{LOG_PATH}")

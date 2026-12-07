@@ -34,7 +34,14 @@ def _existing_instance(port: int) -> bool:
     try:
         with urllib.request.urlopen(f"http://127.0.0.1:{port}/", timeout=1.5) as response:
             body = response.read(8192)
-        return "课程学习助手".encode("utf-8") in body or b"course assistant" in body.lower()
+        return any(
+            marker in body
+            for marker in (
+                "中国铁塔-铁塔e学学习器".encode("utf-8"),
+                "课程学习助手".encode("utf-8"),
+                b"china tower e-learning",
+            )
+        )
     except Exception:
         return False
 
@@ -49,7 +56,7 @@ def main() -> int:
             if _existing_instance(args.port):
                 if args.open:
                     webbrowser.open(f"http://127.0.0.1:{args.port}/")
-                print(f"课程学习助手已在运行: http://127.0.0.1:{args.port}/")
+                print(f"中国铁塔-铁塔e学学习器已在运行: http://127.0.0.1:{args.port}/")
                 return 0
             serve(str(config_path), port=args.port, open_page=args.open)
             return 0

@@ -1,0 +1,57 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    env:
+      COURSE_ASSISTANT_BUILD: ${{ runner.temp }}\CourseAssistantBuild
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        shell: pwsh
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.lock
+          python -m pip install setuptools wheel
+
+      - name: Build release
+        shell: pwsh
+        run: .\scripts\build_release.ps1
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          prerelease: false
+          generate_release_notes: true
+          files: |
+            ${{ env.COURSE_ASSISTANT_BUILD }}\artifacts\ChinaTowerELearningAssistant-Setup-*-win-x64.exe
+            ${{ env.COURSE_ASSISTANT_BUILD }}\artifacts\ChinaTowerELearningAssistant-Portable-*-win-x64.zip
+            ${{ env.COURSE_ASSISTANT_BUILD }}\artifacts\SHA256SUMS.txt
+
+      - name: Upload workflow artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-release
+          path: ${{ env.COURSE_ASSISTANT_BUILD }}\artifacts\*
+          if-no-files-found: error
